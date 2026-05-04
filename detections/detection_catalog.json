@@ -1,0 +1,23 @@
+[
+  {
+    "id": "SYM-100",
+    "title": "Suspicious PowerShell Execution",
+    "severity": "medium",
+    "mitre": ["T1059.001"],
+    "logic": "EventID=1 and Image endswith powershell.exe and command line contains bypass or hidden or nop"
+  },
+  {
+    "id": "SYM-110",
+    "title": "Encoded PowerShell Command",
+    "severity": "high",
+    "mitre": ["T1027", "T1059.001"],
+    "logic": "EventID=1 and Image endswith powershell.exe and command line contains -enc or -encodedcommand"
+  },
+  {
+    "id": "SYM-120",
+    "title": "Unusual rundll32 Parent-Child Behavior",
+    "severity": "medium",
+    "mitre": ["T1218.011"],
+    "logic": "EventID=1 and Image endswith rundll32.exe and ParentImage not in explorer.exe or svchost.exe"
+  }
+]
